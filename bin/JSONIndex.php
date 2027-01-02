@@ -19,6 +19,8 @@ declare(strict_types=1);
 use PIndxTools\Reader;
 use PIndxTools\Record;
 
+use function Pipeline\take;
+
 require 'vendor/autoload.php';
 
 if (!is_dir('docs/json')) {
@@ -26,7 +28,7 @@ if (!is_dir('docs/json')) {
 }
 
 $reader = new Reader();
-$pipeline = \Pipeline\take($reader->read());
+$pipeline = take($reader->read());
 $pipeline->map(static function (Record $record) {
     $cityCode = substr((string) $record->Index, 0, 3);
 

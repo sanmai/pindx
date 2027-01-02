@@ -24,6 +24,8 @@ use PHPUnit\Framework\TestCase;
 use PIndxTools\Reader;
 use PIndxTools\Record;
 
+use function Pipeline\take;
+
 /**
  * @coversNothing
  *
@@ -41,7 +43,7 @@ final class ValidateTest extends TestCase
 
         $reader = new Reader();
 
-        yield from \Pipeline\take($reader->read())
+        yield from take($reader->read())
             ->cast(static fn (Record $record) => [$record->Index])
         ;
     }
